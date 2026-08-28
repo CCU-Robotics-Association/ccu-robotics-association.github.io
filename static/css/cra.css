@@ -1,0 +1,601 @@
+@charset "UTF-8";
+
+:root {
+  --color-accent-warm: #c56473;
+  --color-accent-cool: #7177a8;
+  --color-neutral-1: #f9f8f5;
+  --color-neutral-7: #5c5a55;
+  --color-neutral-8: #403f3a;
+  --color-neutral-10: #141312;
+  --color-paper: #fefefb;
+  --color-hair: rgba(24, 19, 18, 0.075);
+  --ccu-grid-size: 64px;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-neutral-10);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  cursor: auto;
+  text-rendering: optimizeLegibility;
+}
+
+body ::selection {
+  background: color-mix(in srgb, var(--color-accent-warm) 28%, transparent);
+  color: var(--color-neutral-10);
+}
+
+#__next,
+.ccu-page-shell {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-neutral-1);
+}
+
+.ccu-grid-background {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--color-hair) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-hair) 1px, transparent 1px);
+  background-size: var(--ccu-grid-size) var(--ccu-grid-size);
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+.ccu-watercolor-background {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  background-image: url("../img/upper-blue-violet-texture-v2.png");
+  background-position: 50% 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.46;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.94) 54%,
+    rgba(0, 0, 0, 0.54) 76%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.94) 54%,
+    rgba(0, 0, 0, 0.54) 76%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.ccu-bottom-copy {
+  position: fixed;
+  z-index: 32;
+  bottom: clamp(26px, 3.6vh, 52px);
+  left: clamp(28px, 3.4vw, 70px);
+  display: flex;
+  max-width: min(42vw, 620px);
+  margin: 0;
+  flex-direction: column;
+  color: var(--color-neutral-8);
+  font-family: "Times New Roman", "Songti SC", SimSun, serif;
+  font-size: clamp(0.68rem, 0.84vw, 1.04rem);
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.18em;
+  opacity: 0.58;
+  text-align: left;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ccu-bottom-copy span {
+  display: block;
+}
+
+.ccu-bottom-copy--right {
+  right: clamp(28px, 3.4vw, 70px);
+  left: auto;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.ccu-hypercube {
+  position: fixed;
+  z-index: 28;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ccu-hypercube__canvas {
+  position: fixed;
+  z-index: 28;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  cursor: default;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.ccu-hypercube__canvas:active {
+  cursor: default;
+}
+
+.ccu-hypercube__control,
+.ccu-hypercube__debug {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ccu-hero-title {
+  position: fixed;
+  z-index: 32;
+  top: clamp(64px, 10.5vh, 126px);
+  left: 50%;
+  display: flex;
+  width: min(92vw, 1700px);
+  margin: 0;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  color: var(--color-neutral-10);
+  font-family: "Times New Roman", "Songti SC", SimSun, serif;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-align: center;
+  perspective: 900px;
+  pointer-events: none;
+}
+
+.ccu-hero-title__university,
+.ccu-hero-title__association {
+  display: block;
+  white-space: nowrap;
+}
+
+.ccu-hero-title__eyebrow {
+  position: fixed;
+  z-index: 33;
+  top: clamp(18px, 3vh, 36px);
+  left: 50%;
+  display: flex;
+  width: min(92vw, 1880px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.2em, 2vw, 2.4em);
+  transform: translateX(-50%);
+  color: var(--color-neutral-8);
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(0.75rem, 1vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ccu-hero-title__eyebrow-word {
+  display: inline-block;
+  letter-spacing: clamp(1.1em, 2.25vw, 2.8em);
+  text-indent: clamp(1.1em, 2.25vw, 2.8em);
+}
+
+.ccu-hero-title__university {
+  position: relative;
+  z-index: 0;
+  color: var(--color-neutral-7);
+  font-size: clamp(2.625rem, 5.25vw, 6.5rem);
+  letter-spacing: 0.16em;
+  opacity: 0.66;
+  filter: blur(0.45px);
+  transform: translateZ(-70px) scale(0.96);
+}
+
+.ccu-hero-title__association {
+  position: relative;
+  z-index: 1;
+  color: var(--color-neutral-10);
+  font-size: clamp(3rem, 6.05vw, 7.55rem);
+  letter-spacing: 0;
+  transform: translateY(clamp(-22px, -1.35vw, -10px)) translateZ(24px);
+  text-shadow: 0 18px 48px
+    color-mix(in srgb, var(--color-neutral-10) 10%, transparent);
+}
+
+.ccu-hero-title__association-character {
+  position: relative;
+  display: inline-block;
+  margin-inline-end: 0.14em;
+  letter-spacing: 0;
+}
+
+.ccu-hero-title__association-character:last-child {
+  margin-inline-end: 0;
+}
+
+.ccu-hero-title__association-character::after {
+  position: absolute;
+  z-index: -1;
+  top: var(--strand-top, 0.58em);
+  left: var(--strand-anchor);
+  width: 1px;
+  height: var(--strand-length);
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  background: linear-gradient(
+    to bottom,
+    var(--color-neutral-10) 0 0.34em,
+    color-mix(in srgb, var(--color-neutral-10) 58%, transparent) 0.52em,
+    color-mix(in srgb, var(--color-neutral-10) 25%, transparent) 58%,
+    transparent 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.ccu-hero-title__association-character:nth-child(1) {
+  --strand-anchor: 22%;
+  --strand-length: clamp(100px, 18vh, 210px);
+  --strand-top: 0.80em;
+}
+
+.ccu-hero-title__association-character:nth-child(2) {
+  --strand-anchor: 22%;
+  --strand-length: clamp(145px, 25vh, 290px);
+  --strand-top: 0.66em;
+}
+
+.ccu-hero-title__association-character:nth-child(3) {
+  --strand-anchor: 10%;
+  --strand-length: clamp(84px, 15vh, 175px);
+  --strand-top: 0.88em;
+}
+
+.ccu-hero-title__association-character:nth-child(4) {
+  --strand-anchor: 23%;
+  --strand-length: clamp(165px, 29vh, 330px);
+  --strand-top: 0.62em;
+}
+
+.ccu-hero-title__association-character:nth-child(5) {
+  --strand-anchor: 80%;
+  --strand-length: clamp(120px, 21vh, 240px);
+  --strand-top: 0.88em;
+}
+
+.ccu-background-diamond {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: visible;
+  transform: scale(1.3);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.ccu-background-square-band {
+  fill-rule: evenodd;
+  stroke: none;
+  filter: drop-shadow(
+    0 10px 18px color-mix(in srgb, var(--color-neutral-10) 10%, transparent)
+  );
+}
+
+.ccu-background-triangle {
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ccu-background-triangle-band {
+  fill: none;
+  filter: drop-shadow(
+    0 14px 20px color-mix(in srgb, var(--color-neutral-10) 14%, transparent)
+  );
+}
+
+.ccu-background-shadow-band {
+  position: fixed;
+  z-index: 18;
+  top: calc(var(--ccu-grid-size) * 1.625);
+  left: 0;
+  width: 100vw;
+  height: calc(var(--ccu-grid-size) * 3);
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ccu-background-shadow-band::after {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  left: 0;
+  height: clamp(36px, 5vh, 64px);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-neutral-10) 10%, transparent) 0%,
+    color-mix(in srgb, var(--color-neutral-10) 4%, transparent) 42%,
+    transparent 100%
+  );
+  clip-path: var(--ccu-shadow-bottom-clip, inset(0));
+  content: "";
+}
+
+.ccu-background-shadow-band::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: clamp(28px, 4vh, 52px);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-neutral-10) 8%, transparent) 0%,
+    color-mix(in srgb, var(--color-neutral-10) 3%, transparent) 45%,
+    transparent 100%
+  );
+  clip-path: var(--ccu-shadow-top-clip, inset(0));
+  content: "";
+}
+
+.ccu-accent-axis {
+  position: fixed;
+  z-index: 31;
+  top: 75vh;
+  left: 0;
+  width: 100vw;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent-warm) 0 50%,
+    var(--color-accent-cool) 50% 100%
+  );
+  pointer-events: none;
+}
+
+.ccu-axis-artworks {
+  display: contents;
+}
+
+.ccu-axis-artwork {
+  position: fixed;
+  z-index: 25;
+  top: calc(75vh + 4px);
+  overflow: hidden;
+  clip-path: inset(0 0 4px 0);
+  transform: translateY(-100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ccu-axis-artwork img,
+.ccu-axis-reflection img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+.ccu-axis-artwork--members {
+  z-index: 26;
+  left: 50%;
+  width: min(16vw, 290px);
+  aspect-ratio: 2032 / 952;
+  transform: translate(-50%, -100%);
+}
+
+.ccu-axis-artwork--members img,
+.ccu-axis-reflection--members img {
+  top: -51.261%;
+  left: -22.096%;
+  width: 125.984%;
+}
+
+.ccu-axis-artwork--gate {
+  left: 50%;
+  width: min(50vw, 900px);
+  aspect-ratio: 1218 / 218;
+  transform: translate(-50%, -100%);
+}
+
+.ccu-axis-artwork--gate img,
+.ccu-axis-reflection--gate img {
+  top: -98.165%;
+  left: -2.545%;
+  width: 105.09%;
+}
+
+.ccu-axis-reflection {
+  position: fixed;
+  z-index: 24;
+  top: calc(75vh + 2px);
+  left: 50%;
+  overflow: hidden;
+  transform: translateX(-50%) scaleY(1.35);
+  transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.2) 52%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.2) 52%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.ccu-axis-reflection__mirror {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: scaleY(-1);
+  opacity: 0.38;
+}
+
+.ccu-axis-reflection__mirror--warm {
+  clip-path: inset(0 50% 0 0);
+  filter: url("#ccu-reflection-filter-warm");
+}
+
+.ccu-axis-reflection__mirror--cool {
+  clip-path: inset(0 0 0 50%);
+  filter: url("#ccu-reflection-filter-cool");
+}
+
+.ccu-axis-reflection--members {
+  width: min(16vw, 290px);
+  aspect-ratio: 2032 / 952;
+}
+
+.ccu-axis-reflection--members .ccu-axis-reflection__mirror {
+  opacity: 0.44;
+}
+
+.ccu-axis-reflection--members .ccu-axis-reflection__mirror--warm {
+  filter: url("#ccu-reflection-filter-members-warm");
+}
+
+.ccu-axis-reflection--members .ccu-axis-reflection__mirror--cool {
+  filter: url("#ccu-reflection-filter-members-cool");
+}
+
+.ccu-axis-reflection--gate {
+  width: min(50vw, 900px);
+  aspect-ratio: 1218 / 218;
+}
+
+.ccu-reflection-filters {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ccu-hero-logo {
+  position: fixed;
+  z-index: 32;
+  top: calc(75vh + clamp(28px, 3vh, 42px));
+  left: 50%;
+  width: clamp(92px, 8vw, 150px);
+  height: auto;
+  transform: translateX(-50%);
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ccu-geometry-circle {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  box-sizing: border-box;
+  border: 1px solid
+    color-mix(in srgb, var(--color-neutral-8) 18%, transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ccu-grid-size: 40px;
+  }
+
+  .ccu-grid-background {
+    opacity: 0.38;
+  }
+
+  .ccu-bottom-copy {
+    bottom: 20px;
+    left: 20px;
+    max-width: calc(100vw - 40px);
+    font-size: clamp(0.58rem, 2.45vw, 0.72rem);
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+  }
+
+  .ccu-bottom-copy--right {
+    right: 20px;
+    left: auto;
+  }
+
+  .ccu-axis-artwork--members,
+  .ccu-axis-reflection--members {
+    width: 25vw;
+  }
+
+  .ccu-axis-artwork--gate,
+  .ccu-axis-reflection--gate {
+    width: 76vw;
+  }
+
+  .ccu-hero-title {
+    top: 10vh;
+    width: min(88vw, 560px);
+  }
+
+  .ccu-hero-title__eyebrow {
+    top: 20px;
+    width: 94vw;
+    gap: 0.8em;
+    font-size: clamp(0.55rem, 2.4vw, 0.78rem);
+  }
+
+  .ccu-hero-title__eyebrow-word {
+    letter-spacing: clamp(0.34em, 1vw, 0.58em);
+    text-indent: clamp(0.34em, 1vw, 0.58em);
+  }
+
+  .ccu-hero-title__university {
+    font-size: clamp(2.25rem, 10vw, 3.6rem);
+  }
+
+  .ccu-hero-title__association {
+    font-size: clamp(2.625rem, 11.5vw, 4.25rem);
+    transform: translateY(-10px) translateZ(18px);
+  }
+}

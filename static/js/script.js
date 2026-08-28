@@ -1,6 +1,5 @@
-// Load the local Yohaku theme before the application becomes visible.
 (() => {
-  const themeId = "yohaku-theme";
+  const themeId = "cra-theme";
 
   if (document.getElementById(themeId)) {
     return;
@@ -9,9 +8,9 @@
   const themeLink = document.createElement("link");
   themeLink.id = themeId;
   themeLink.rel = "stylesheet";
-  themeLink.href = "static/css/yohaku.css";
+  themeLink.href = "static/css/cra.css";
   document.head.appendChild(themeLink);
-  document.documentElement.dataset.designSystem = "yohaku";
+  document.documentElement.dataset.designSystem = "cra";
   document.documentElement.dataset.startupAnimation = "off";
   document.documentElement.dataset.backgroundOnly = "true";
 
@@ -23,6 +22,14 @@
 
     const heroTitle = document.createElement("h1");
     heroTitle.className = "ccu-hero-title";
+    const englishEyebrow = document.createElement("span");
+    englishEyebrow.className = "ccu-hero-title__eyebrow";
+    ["CCU", "ROBOTICS", "ASSOCIATION"].forEach((word) => {
+      const wordElement = document.createElement("span");
+      wordElement.className = "ccu-hero-title__eyebrow-word";
+      wordElement.textContent = word;
+      englishEyebrow.appendChild(wordElement);
+    });
     const universityLine = document.createElement("span");
     universityLine.className = "ccu-hero-title__university";
     const universityPrefix = document.createTextNode("长");
@@ -38,12 +45,19 @@
 
     const associationLine = document.createElement("span");
     associationLine.className = "ccu-hero-title__association";
-    associationLine.textContent = "机器人协会";
+    associationLine.setAttribute("aria-label", "机器人协会");
+    Array.from("机器人协会").forEach((character) => {
+      const characterElement = document.createElement("span");
+      characterElement.className =
+        "ccu-hero-title__association-character";
+      characterElement.setAttribute("aria-hidden", "true");
+      characterElement.textContent = character;
+      associationLine.appendChild(characterElement);
+    });
 
     heroTitle.append(universityLine, associationLine);
-    // Keep custom markup outside Next.js' hydration boundary. React owns
-    // everything inside #__next and must receive the untouched server DOM.
     appRoot.insertAdjacentElement("afterend", heroTitle);
+    heroTitle.insertAdjacentElement("beforebegin", englishEyebrow);
 
     const svgNamespace = "http://www.w3.org/2000/svg";
     const backgroundDiamond = document.createElementNS(svgNamespace, "svg");
@@ -239,6 +253,162 @@
     associationLogo.decoding = "async";
     accentAxis.insertAdjacentElement("afterend", associationLogo);
 
+    const backgroundTriangle = document.createElementNS(
+      svgNamespace,
+      "svg"
+    );
+    backgroundTriangle.setAttribute("class", "ccu-background-triangle");
+    backgroundTriangle.setAttribute("preserveAspectRatio", "none");
+    backgroundTriangle.setAttribute("aria-hidden", "true");
+    backgroundTriangle.setAttribute("focusable", "false");
+
+    const backgroundShadowBand = document.createElement("div");
+    backgroundShadowBand.className = "ccu-background-shadow-band";
+    backgroundShadowBand.setAttribute("aria-hidden", "true");
+
+    const triangleDefinitions = document.createElementNS(
+      svgNamespace,
+      "defs"
+    );
+    const triangleFillGradient = document.createElementNS(
+      svgNamespace,
+      "linearGradient"
+    );
+    triangleFillGradient.id = "ccu-triangle-fill";
+    triangleFillGradient.setAttribute("gradientUnits", "userSpaceOnUse");
+    triangleFillGradient.setAttribute("x1", "0");
+    triangleFillGradient.setAttribute("y1", "0");
+    triangleFillGradient.setAttribute("x2", "0");
+    triangleFillGradient.setAttribute("y2", "1000");
+
+    [
+      ["0%", "0.35"],
+      ["100%", "0"],
+    ].forEach(([offset, opacity]) => {
+      const fillStop = document.createElementNS(svgNamespace, "stop");
+      fillStop.setAttribute("offset", offset);
+      fillStop.setAttribute("stop-color", "#ffffff");
+      fillStop.setAttribute("stop-opacity", opacity);
+      triangleFillGradient.appendChild(fillStop);
+    });
+
+    const triangleBandFill = document.createElementNS(svgNamespace, "path");
+    triangleBandFill.setAttribute("class", "ccu-background-triangle-band");
+    triangleBandFill.setAttribute("fill", "none");
+    triangleBandFill.setAttribute("stroke", "url(#ccu-triangle-fill)");
+    triangleBandFill.setAttribute("stroke-linecap", "butt");
+    triangleBandFill.setAttribute("stroke-linejoin", "miter");
+    triangleDefinitions.appendChild(triangleFillGradient);
+    backgroundTriangle.append(triangleDefinitions, triangleBandFill);
+    associationLogo.insertAdjacentElement("afterend", backgroundShadowBand);
+    backgroundShadowBand.insertAdjacentElement("afterend", backgroundTriangle);
+
+    const updateBackgroundTriangle = () => {
+      const firstWord = englishEyebrow.firstElementChild;
+      const lastWord = englishEyebrow.lastElementChild;
+      if (!firstWord || !lastWord) {
+        return;
+      }
+
+      const firstWordBounds = firstWord.getBoundingClientRect();
+      const lastWordBounds = lastWord.getBoundingClientRect();
+      const eyebrowBounds = englishEyebrow.getBoundingClientRect();
+      const logoBounds = associationLogo.getBoundingClientRect();
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const guideY = eyebrowBounds.top + eyebrowBounds.height / 2;
+      const apex = [logoBounds.left + logoBounds.width / 2, logoBounds.bottom];
+      const extendToTop = (guideX) => [
+        apex[0] + ((guideX - apex[0]) * -apex[1]) / (guideY - apex[1]),
+        0,
+      ];
+      const leftTop = extendToTop(firstWordBounds.left);
+      const rightTop = extendToTop(lastWordBounds.right);
+      const bandWidth = Math.max(72, Math.min(width * 0.075, 170));
+
+      const lineXAtY = (start, end, y) =>
+        start[0] +
+        ((end[0] - start[0]) * (y - start[1])) /
+          (end[1] - start[1]);
+      const diamondBounds = backgroundDiamond.getBoundingClientRect();
+      const diamondCenter = [
+        diamondBounds.left + diamondBounds.width / 2,
+        diamondBounds.top + diamondBounds.height / 2,
+      ];
+      const innerDiamondOffset =
+        (window.innerHeight / window.innerWidth) *
+        (diamondBounds.width / 2);
+      const innerDiamond = {
+        top: [diamondCenter[0], diamondBounds.top],
+        left: [diamondCenter[0] - innerDiamondOffset, diamondCenter[1]],
+        right: [diamondCenter[0] + innerDiamondOffset, diamondCenter[1]],
+        bottom: [diamondCenter[0], diamondBounds.bottom],
+      };
+      const boundsAtY = (y) => {
+        const upperHalf = y <= diamondCenter[1];
+        const squareLeft = lineXAtY(
+          upperHalf ? innerDiamond.top : innerDiamond.left,
+          upperHalf ? innerDiamond.left : innerDiamond.bottom,
+          y
+        );
+        const squareRight = lineXAtY(
+          upperHalf ? innerDiamond.top : innerDiamond.right,
+          upperHalf ? innerDiamond.right : innerDiamond.bottom,
+          y
+        );
+        const triangleLeft = lineXAtY(leftTop, apex, y);
+        const triangleRight = lineXAtY(rightTop, apex, y);
+        const left = Math.max(0, squareLeft, triangleLeft);
+        const right = Math.min(width, squareRight, triangleRight);
+        return left <= right
+          ? [left, right]
+          : [width / 2, width / 2];
+      };
+      const shadowBounds = backgroundShadowBand.getBoundingClientRect();
+      const topShadowDepth = Math.max(28, Math.min(height * 0.04, 52));
+      const bottomShadowDepth = Math.max(36, Math.min(height * 0.05, 64));
+      const toPercent = (value) => `${((value / width) * 100).toFixed(3)}%`;
+      const clipBetween = (startY, endY) => {
+        const startBounds = boundsAtY(startY);
+        const endBounds = boundsAtY(endY);
+        return (
+          `polygon(${toPercent(startBounds[0])} 0%, ` +
+          `${toPercent(startBounds[1])} 0%, ` +
+          `${toPercent(endBounds[1])} 100%, ` +
+          `${toPercent(endBounds[0])} 100%)`
+        );
+      };
+
+      backgroundShadowBand.style.setProperty(
+        "--ccu-shadow-top-clip",
+        clipBetween(shadowBounds.top - topShadowDepth, shadowBounds.top)
+      );
+      backgroundShadowBand.style.setProperty(
+        "--ccu-shadow-bottom-clip",
+        clipBetween(
+          shadowBounds.bottom,
+          shadowBounds.bottom + bottomShadowDepth
+        )
+      );
+
+      backgroundTriangle.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      triangleFillGradient.setAttribute("y2", apex[1].toFixed(2));
+      triangleBandFill.setAttribute("stroke-width", bandWidth.toFixed(2));
+      triangleBandFill.setAttribute(
+        "d",
+        `M ${leftTop[0].toFixed(2)},0 ` +
+          `L ${apex[0].toFixed(2)},${apex[1].toFixed(2)} ` +
+          `L ${rightTop[0].toFixed(2)},0`
+      );
+    };
+
+    window.requestAnimationFrame(updateBackgroundTriangle);
+    window.addEventListener("resize", updateBackgroundTriangle, {
+      passive: true,
+    });
+    associationLogo.addEventListener("load", updateBackgroundTriangle);
+    document.fonts?.ready.then(updateBackgroundTriangle);
+
     const geometryCircle = document.createElement("div");
     geometryCircle.className = "ccu-geometry-circle";
     geometryCircle.setAttribute("aria-hidden", "true");
@@ -268,9 +438,6 @@
   } else {
     window.addEventListener("load", mountHeroTitle, { once: true });
   }
-
-  // Next.js injects its component styles at runtime. Moving the theme link to
-  // the end after hydration keeps this intentional override last in the cascade.
   document.addEventListener(
     "DOMContentLoaded",
     () => document.head.appendChild(themeLink),
