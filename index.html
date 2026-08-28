@@ -6,12 +6,14 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>长春大学机器人协会</title>
+    <title>CCU 机器人协会</title>
     <meta
       name="description"
-      content="长春大学机器人协会官方网站"
+      content="CCU 机器人协会官方网站"
     />
     <script defer src="static/js/script.js"></script>
+    <script defer src="static/js/interactive-cube.js"></script>
+    <script defer src="static/js/hypercube-adapter.js"></script>
   </head>
   <body>
     <div id="__next">
@@ -20,7 +22,32 @@
           class="ccu-grid-background Home_gridBackground__CCU"
           aria-hidden="true"
         ></div>
+        <div class="ccu-watercolor-background" aria-hidden="true"></div>
       </div>
+    </div>
+    <p class="ccu-bottom-copy">
+      <span>恰同学少年，风华正茂；</span>
+      <span>书生意气，挥斥方遒。</span>
+      <span>指点江山，激扬文字，粪土当年万户侯。</span>
+      <span>曾记否，</span>
+      <span>到中流击水，浪遏飞舟？</span>
+    </p>
+    <p class="ccu-bottom-copy ccu-bottom-copy--right">
+      <span>山舞银蛇，原驰蜡象，欲与天公试比高。</span>
+      <span>须晴日，</span>
+      <span>看红装素裹，分外妖娆。</span>
+      <span>俱往矣，</span>
+      <span>数风流人物，还看今朝。</span>
+    </p>
+    <div class="ccu-hypercube" aria-label="动态立方体">
+      <label class="ccu-hypercube__control">
+        <input checked id="autoRotate" type="checkbox" />
+        自动旋转
+      </label>
+      <div id="debug" class="ccu-hypercube__debug" aria-hidden="true"></div>
+      <canvas id="draw" class="ccu-hypercube__canvas">
+        动态立方体
+      </canvas>
     </div>
   </body>
 </html>
